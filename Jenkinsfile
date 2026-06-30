@@ -5,7 +5,9 @@ pipeline {
         nodejs "NodeJS25" // Configura una instalación de Node.js en Jenkins
         dockerTool 'Docker'  // Cambia el nombre de la herramienta según tu configuración en Jenkins
     }
-
+environment {
+        DOCKER_API_VERSION = '1.41'
+    }
     stages {
         stage('Construir Imagen Docker') {
             steps {
